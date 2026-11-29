@@ -318,6 +318,16 @@ Type <span class="good">help</span> to list commands.
 </div>
 
 <script>
+(function(){
+ const output=document.getElementById('output'),input=document.getElementById('cmd'),button=document.getElementById('runTerminalButton');
+ function report(message){if(output){const row=document.createElement('div');row.className='bad';row.textContent='JAVASCRIPT ERROR: '+message;output.appendChild(row);output.scrollTop=output.scrollHeight;}}
+ window.addEventListener('error',function(e){report(e.message||'Unknown script error');});
+ function execute(){const value=input.value;if(!value.trim())return;if(typeof window.run==='function'){try{window.run(value);}catch(e){report(e.message||String(e));}}else{report('Terminal engine did not start. Reload the page once.');}input.value='';input.focus();}
+ if(button)button.addEventListener('click',execute);
+ if(input)input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();execute();}});
+})();
+</script>
+<script>
 const out=document.getElementById('output'), input=document.getElementById('cmd');
 const historyList=[];let historyIndex=0, started=Date.now();
 const help=`AVAILABLE COMMANDS
@@ -652,9 +662,9 @@ function run(raw){
  default:checkPrivateTerminalCommand(s).then(found=>{if(!found)write('command not found: '+c+'\\nType "help" to list available commands.','bad');});
  }
 }
-document.getElementById('runTerminalButton').addEventListener('click',()=>{run(input.value);input.value='';input.focus();});
 
-input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run(input.value);input.value='';return;}if(e.key==='ArrowUp'){e.preventDefault();historyIndex=Math.max(0,historyIndex-1);input.value=historyList[historyIndex]||''}if(e.key==='ArrowDown'){e.preventDefault();historyIndex=Math.min(historyList.length,historyIndex+1);input.value=historyList[historyIndex]||''}});
+
+input.addEventListener('keydown',e=>{if(e.key==='ArrowUp'){e.preventDefault();historyIndex=Math.max(0,historyIndex-1);input.value=historyList[historyIndex]||''}if(e.key==='ArrowDown'){e.preventDefault();historyIndex=Math.min(historyList.length,historyIndex+1);input.value=historyList[historyIndex]||''}});
 document.querySelectorAll('.archive-toggle').forEach(b=>b.addEventListener('click',()=>{const item=b.parentElement;item.classList.toggle('open');b.querySelector('span:last-child').textContent=item.classList.contains('open')?'−':'＋'}));
 const links=[...document.querySelectorAll('.nav a')];const obs=new IntersectionObserver(entries=>entries.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id))}}),{rootMargin:'-35% 0px -60% 0px'});['home','principles','rules','shelby','pearl','archive','terminal-section'].forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el)});
 </script>
