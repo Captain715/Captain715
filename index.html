@@ -262,7 +262,7 @@ Type <span class="good">help</span> to list commands.
 
 <span class="dim">“The ocean is my world. Strategy is my weapon.”</span>
 </div>
-    <form class="terminal-form" id="termform"><span class="prompt">captain715@black-pearl:~$</span><input id="cmd" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="type a command…"><button type="submit">RUN</button></form>
+    <form class="terminal-form" id="termform"><span class="prompt">captain715@black-pearl:~$</span><input id="cmd" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="type a command…"><button type="button" id="runTerminalButton">RUN</button></form>
     <div class="terminal-hint">TRY: help · whoami · ocean · ship · rules · shelby · scan · ports · archives · matrix</div>
   </div>
 </section>
@@ -652,8 +652,9 @@ function run(raw){
  default:checkPrivateTerminalCommand(s).then(found=>{if(!found)write('command not found: '+c+'\\nType "help" to list available commands.','bad');});
  }
 }
+document.getElementById('runTerminalButton').addEventListener('click',()=>{run(input.value);input.value='';input.focus();});
 form.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();run(input.value);input.value='';},true);
-input.addEventListener('keydown',e=>{if(e.key==='ArrowUp'){e.preventDefault();historyIndex=Math.max(0,historyIndex-1);input.value=historyList[historyIndex]||''}if(e.key==='ArrowDown'){e.preventDefault();historyIndex=Math.min(historyList.length,historyIndex+1);input.value=historyList[historyIndex]||''}});
+input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run(input.value);input.value='';return;}if(e.key==='ArrowUp'){e.preventDefault();historyIndex=Math.max(0,historyIndex-1);input.value=historyList[historyIndex]||''}if(e.key==='ArrowDown'){e.preventDefault();historyIndex=Math.min(historyList.length,historyIndex+1);input.value=historyList[historyIndex]||''}});
 document.querySelectorAll('.archive-toggle').forEach(b=>b.addEventListener('click',()=>{const item=b.parentElement;item.classList.toggle('open');b.querySelector('span:last-child').textContent=item.classList.contains('open')?'−':'＋'}));
 const links=[...document.querySelectorAll('.nav a')];const obs=new IntersectionObserver(entries=>entries.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id))}}),{rootMargin:'-35% 0px -60% 0px'});['home','principles','rules','shelby','pearl','archive','terminal-section'].forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el)});
 </script>
