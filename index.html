@@ -262,7 +262,7 @@ Type <span class="good">help</span> to list commands.
 
 <span class="dim">“The ocean is my world. Strategy is my weapon.”</span>
 </div>
-    <form class="terminal-form" id="termform"><span class="prompt">captain715@black-pearl:~$</span><input id="cmd" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="type a command…"><button type="button" id="runTerminalButton">RUN</button></form>
+    <div class="terminal-form" id="termform" role="group" aria-label="Terminal command"><span class="prompt">captain715@black-pearl:~$</span><input id="cmd" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="type a command…"><button type="button" id="runTerminalButton">RUN</button></div>
     <div class="terminal-hint">TRY: help · whoami · ocean · ship · rules · shelby · scan · ports · archives · matrix</div>
   </div>
 </section>
@@ -318,7 +318,7 @@ Type <span class="good">help</span> to list commands.
 </div>
 
 <script>
-const out=document.getElementById('output'), form=document.getElementById('termform'), input=document.getElementById('cmd');
+const out=document.getElementById('output'), terminal=document.getElementById('termform'), input=document.getElementById('cmd');
 const historyList=[];let historyIndex=0, started=Date.now();
 const help=`AVAILABLE COMMANDS
   help              list commands
