@@ -355,6 +355,17 @@ const help=`AVAILABLE COMMANDS
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function write(line='',cls=''){out.insertAdjacentHTML('beforeend',`<div class="${cls}">${esc(line)}</div>`);out.scrollTop=out.scrollHeight;}
 
+// Bind terminal controls before optional modules initialise.
+const runButton=document.getElementById('runTerminalButton');
+function submitTerminalCommand(){
+ const command=input.value.trim();
+ if(!command)return;
+ try{run(command);}catch(error){write('Terminal error: '+(error.message||String(error)),'bad');}
+ input.value='';input.focus();
+}
+if(runButton)runButton.addEventListener('click',submitTerminalCommand);
+input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submitTerminalCommand();}});
+
 // Optional secret Free Fire India cinematic. Existing page sections and commands remain unchanged.
 const btOverlay=document.getElementById('blackTideLaunch');
 const btKicker=document.getElementById('btKicker'),btTitle=document.getElementById('btTitle');
@@ -654,10 +665,6 @@ function run(raw){
 }
 
 
-
-const runButton=document.getElementById('runTerminalButton');
-if(runButton)runButton.addEventListener('click',()=>{const command=input.value.trim();if(!command)return;run(command);input.value='';input.focus();});
-input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const command=input.value.trim();if(!command)return;run(command);input.value='';input.focus();}});
 
 input.addEventListener('keydown',e=>{if(e.key==='ArrowUp'){e.preventDefault();historyIndex=Math.max(0,historyIndex-1);input.value=historyList[historyIndex]||''}if(e.key==='ArrowDown'){e.preventDefault();historyIndex=Math.min(historyList.length,historyIndex+1);input.value=historyList[historyIndex]||''}});
 document.querySelectorAll('.archive-toggle').forEach(b=>b.addEventListener('click',()=>{const item=b.parentElement;item.classList.toggle('open');b.querySelector('span:last-child').textContent=item.classList.contains('open')?'−':'＋'}));
