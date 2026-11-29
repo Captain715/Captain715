@@ -181,6 +181,15 @@ section.content{padding:105px max(7vw,22px);position:relative;background:radial-
 @keyframes kalyaniFloat{0%{transform:translateY(0) rotate(0) scale(.7);opacity:0}12%{opacity:.85}85%{opacity:.7}100%{transform:translateY(-115vh) rotate(28deg) scale(1.35);opacity:0}}
 @media(prefers-reduced-motion:reduce){.kalyani-heart{animation:none;display:none}}
 
+
+.kalyani-gate{position:fixed;inset:0;z-index:100001;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at center,rgba(75,8,36,.96),rgba(5,2,7,.99) 75%);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.kalyani-gate-card{width:min(440px,94vw);padding:34px 24px;text-align:center;border:1px solid #ff8dbb;background:linear-gradient(145deg,#350a20,#10040d);box-shadow:0 0 48px #ff2d741f}
+.kalyani-gate-card h2{color:#ffd5e7;font:400 25px Georgia,serif;letter-spacing:.12em}
+.kalyani-gate-card p{color:#ffc0d9;font-size:12px;line-height:1.7}
+.kalyani-gate-card input{width:100%;padding:13px;border:1px solid #a64b73;background:#090308;color:#fff0f6;outline:none;margin:12px 0}
+.kalyani-gate-card button{border:1px solid #ff8dbb;background:#4b102b;color:#ffe4ef;padding:11px 18px;cursor:pointer;letter-spacing:.12em}
+.kalyani-gate-error{min-height:20px;color:#ff9b9b;font-size:11px;margin:8px 0}
+
 </style>
 </head>
 <body>
@@ -539,22 +548,30 @@ function launchBlackTide(){
     'Tap below to attempt opening the installed game. Browser/device support may vary.',true);},9000);
 }
 
+
+const KALYANI_GATE_URL='https://zivkfpjmxyajsbdsoghs.supabase.co/functions/v1/kalyani-gate';
+function showKalyaniReveal(){
+ const reveal=document.createElement('div');reveal.className='kalyani-overlay';reveal.setAttribute('role','dialog');reveal.setAttribute('aria-modal','true');reveal.setAttribute('aria-label','Private message');
+ reveal.innerHTML='<span class="kalyani-heart" style="left:7%;animation-delay:0s;font-size:25px">♥</span><span class="kalyani-heart" style="left:19%;animation-delay:2s;font-size:18px">❤</span><span class="kalyani-heart" style="left:34%;animation-delay:1s;font-size:30px">♥</span><span class="kalyani-heart" style="left:52%;animation-delay:3s;font-size:22px">❤</span><span class="kalyani-heart" style="left:70%;animation-delay:1.5s;font-size:28px">♥</span><span class="kalyani-heart" style="left:88%;animation-delay:2.5s;font-size:20px">❤</span><div class="kalyani-card"><button class="kalyani-close" type="button">CLOSE ✕</button><div class="kalyani-kicker">✦ PRIVATE MESSAGE // 715 ✦</div><h2 class="kalyani-title">A MESSAGE FOR YOU</h2><div class="kalyani-message">I LOVE YOU</div><p class="kalyani-sub">Some feelings are too precious to be ordinary. You are truly special. 💗</p><div class="kalyani-sign">💗 &nbsp; ♥ &nbsp; ❤️ &nbsp; ♥ &nbsp; 💗<br><br>— 715</div></div>';
+ document.body.appendChild(reveal);const close=()=>reveal.remove();reveal.querySelector('.kalyani-close').addEventListener('click',close);reveal.addEventListener('click',e=>{if(e.target===reveal)close();});
+ document.addEventListener('keydown',function escClose(e){if(e.key==='Escape'&&document.body.contains(reveal)){close();document.removeEventListener('keydown',escClose);}});
+}
+function showKalyaniPasswordGate(){
+ const gate=document.createElement('div');gate.className='kalyani-gate';gate.setAttribute('role','dialog');gate.setAttribute('aria-modal','true');
+ gate.innerHTML='<form class="kalyani-gate-card"><div class="kalyani-kicker">✦ RESTRICTED ACCESS ✦</div><h2>PRIVATE MESSAGE</h2><p>Enter the private password to continue.</p><input type="password" autocomplete="current-password" placeholder="Enter password" aria-label="Password" required><div class="kalyani-gate-error" aria-live="polite"></div><button type="submit">UNLOCK MESSAGE</button></form>';
+ document.body.appendChild(gate);const form=gate.querySelector('form'),field=gate.querySelector('input'),error=gate.querySelector('.kalyani-gate-error'),button=gate.querySelector('button');const close=()=>gate.remove();gate.addEventListener('click',e=>{if(e.target===gate)close();});
+ form.addEventListener('submit',async e=>{e.preventDefault();error.textContent='Checking password…';button.disabled=true;try{const response=await fetch(KALYANI_GATE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({command:'kalyani',password:field.value})});const result=await response.json();if(response.ok&&result.authorized){close();showKalyaniReveal();return;}error.textContent=result.error||'Access denied. Try again.';field.value='';}catch(err){error.textContent='Could not connect. Please try again.';}button.disabled=false;field.focus();});field.focus();
+}
+async function checkPrivateTerminalCommand(command){
+ try{const response=await fetch(KALYANI_GATE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({command})});const result=await response.json();if(response.ok&&result.matched&&result.requiresPassword){showKalyaniPasswordGate();return true;}}catch(err){}
+ return false;
+}
+
 function run(raw){
  const s=raw.trim(), parts=s.split(/\s+/), c=(parts[0]||'').toLowerCase(), arg=s.slice(parts[0]?.length||0).trim();
  if(!s)return;
  write(`captain715@squad-command:~$ ${s}`,'outline');
  historyList.push(s);historyIndex=historyList.length;
-
- if(s.toLowerCase().replace(/\s+/g,' ')==='kalyani'){
-   const reveal=document.createElement('div');reveal.className='kalyani-overlay';reveal.setAttribute('role','dialog');reveal.setAttribute('aria-modal','true');reveal.setAttribute('aria-label','Kalyani private message');
-   reveal.innerHTML='<span class="kalyani-heart" style="left:7%;animation-delay:0s;font-size:25px">♥</span><span class="kalyani-heart" style="left:19%;animation-delay:2s;font-size:18px">❤</span><span class="kalyani-heart" style="left:34%;animation-delay:1s;font-size:30px">♥</span><span class="kalyani-heart" style="left:52%;animation-delay:3s;font-size:22px">❤</span><span class="kalyani-heart" style="left:70%;animation-delay:1.5s;font-size:28px">♥</span><span class="kalyani-heart" style="left:88%;animation-delay:2.5s;font-size:20px">❤</span><div class="kalyani-card"><button class="kalyani-close" type="button" aria-label="Close secret message">CLOSE ✕</button><div class="kalyani-kicker">✦ PRIVATE MESSAGE // 715 ✦</div><h2 class="kalyani-title">KALYANI</h2><div class="kalyani-message">I LOVE YOU</div><p class="kalyani-sub">Some feelings are too precious to be ordinary. You are truly special. 💗</p><div class="kalyani-sign">💗 &nbsp; ♥ &nbsp; ❤️ &nbsp; ♥ &nbsp; 💗<br><br>— 715</div></div>';
-   document.body.appendChild(reveal);
-   const closeReveal=()=>reveal.remove();
-   reveal.querySelector('.kalyani-close').addEventListener('click',closeReveal);
-   reveal.addEventListener('click',event=>{if(event.target===reveal)closeReveal();});
-   document.addEventListener('keydown',function closeOnEscape(event){if(event.key==='Escape'&&document.body.contains(reveal)){closeReveal();document.removeEventListener('keydown',closeOnEscape);}});
-   return;
- }
 
  if(s.toLowerCase().replace(/\s+/g,' ')==='free fire india'){launchBlackTide();return;}
  switch(c){
@@ -588,7 +605,7 @@ function run(raw){
  case 'hash':if(!arg)write('Usage: hash <text>','bad');else if(!crypto.subtle)write('SHA-256 is unavailable in this browser context.','bad');else crypto.subtle.digest('SHA-256',new TextEncoder().encode(arg)).then(buf=>write([...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join(''),'good'));break;
  case 'clear':out.innerHTML='';break;
  case 'exit':write('Session closed. The Black Tide remains.','outline');break;
- default:write(`command not found: ${c}\\nType "help" to list available commands.`,'bad');
+ default:checkPrivateTerminalCommand(s).then(found=>{if(!found)write('command not found: '+c+'\\nType "help" to list available commands.','bad');});
  }
 }
 form.addEventListener('submit',e=>{e.preventDefault();run(input.value);input.value='';});
