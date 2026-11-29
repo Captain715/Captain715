@@ -551,9 +551,40 @@ function launchBlackTide(){
 
 const KALYANI_GATE_URL='https://zivkfpjmxyajsbdsoghs.supabase.co/functions/v1/kalyani-gate';
 function showKalyaniReveal(){
- const reveal=document.createElement('div');reveal.className='kalyani-overlay';reveal.setAttribute('role','dialog');reveal.setAttribute('aria-modal','true');reveal.setAttribute('aria-label','Private message');
- reveal.innerHTML='<span class="kalyani-heart" style="left:7%;animation-delay:0s;font-size:25px">♥</span><span class="kalyani-heart" style="left:19%;animation-delay:2s;font-size:18px">❤</span><span class="kalyani-heart" style="left:34%;animation-delay:1s;font-size:30px">♥</span><span class="kalyani-heart" style="left:52%;animation-delay:3s;font-size:22px">❤</span><span class="kalyani-heart" style="left:70%;animation-delay:1.5s;font-size:28px">♥</span><span class="kalyani-heart" style="left:88%;animation-delay:2.5s;font-size:20px">❤</span><div class="kalyani-card"><button class="kalyani-close" type="button">CLOSE ✕</button><div class="kalyani-kicker">✦ PRIVATE MESSAGE // 715 ✦</div><h2 class="kalyani-title">A MESSAGE FOR YOU</h2><div class="kalyani-message">I LOVE YOU</div><p class="kalyani-sub">Some feelings are too precious to be ordinary. You are truly special. 💗</p><div class="kalyani-sign">💗 &nbsp; ♥ &nbsp; ❤️ &nbsp; ♥ &nbsp; 💗<br><br>— 715</div></div>';
- document.body.appendChild(reveal);const close=()=>reveal.remove();reveal.querySelector('.kalyani-close').addEventListener('click',close);reveal.addEventListener('click',e=>{if(e.target===reveal)close();});
+ const style=document.createElement('style');
+ style.textContent=\`
+ .kalyani-overlay{position:fixed;inset:0;z-index:100000;overflow-y:auto;display:grid;place-items:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 18%,#54213b 0%,#210e1d 42%,#09070d 100%);color:#fff0f5;font-family:Georgia,'Times New Roman',serif;text-align:center;isolation:isolate;animation:kalFade .9s ease both}
+ .kalyani-overlay:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(1px 1px at 12% 20%,#fff 99%,transparent),radial-gradient(2px 2px at 78% 14%,#ffd5e7 99%,transparent),radial-gradient(1px 1px at 65% 68%,#fff 99%,transparent),radial-gradient(2px 2px at 25% 78%,#ffb8d1 99%,transparent),radial-gradient(1px 1px at 90% 82%,#fff 99%,transparent);background-size:230px 190px;animation:kalStars 18s linear infinite}
+ .kalyani-card{position:relative;z-index:2;width:min(680px,100%);padding:clamp(28px,6vw,58px) clamp(20px,6vw,58px);border:1px solid #e9a9c866;border-radius:4px;background:linear-gradient(145deg,#260e20ed,#120a13f2);box-shadow:0 25px 100px #0009,0 0 55px #e94c8c1a;backdrop-filter:blur(10px)}
+ .kalyani-close{position:absolute;right:14px;top:14px;border:1px solid #e9a9c866;background:#160b15;color:#f8d9e6;padding:9px 12px;font:10px Arial,sans-serif;letter-spacing:.14em;cursor:pointer}
+ .kalyani-kicker{color:#f3b4cf;font:10px Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;margin:8px 0 22px}
+ .kalyani-title{font-weight:400;font-size:clamp(25px,6vw,46px);letter-spacing:.13em;color:#ffe6ef;margin:0}
+ .kalyani-divider{display:flex;align-items:center;justify-content:center;gap:12px;color:#f29abc;margin:23px 0}
+ .kalyani-divider:before,.kalyani-divider:after{content:"";height:1px;width:58px;background:linear-gradient(90deg,transparent,#e9a9c8)}
+ .kalyani-divider:after{transform:rotate(180deg)}
+ .kalyani-rose{font-size:clamp(56px,13vw,92px);line-height:1.2;display:inline-block;filter:drop-shadow(0 0 24px #ff5b9b66);animation:kalBloom 2.6s ease-in-out infinite}
+ .kalyani-message{font-size:clamp(30px,8vw,58px);letter-spacing:.12em;color:#ffd0e1;text-shadow:0 0 25px #ff78aa55;margin:15px 0}
+ .kalyani-sub{max-width:470px;margin:0 auto;color:#e7c6d3;font-size:15px;line-height:1.9}
+ .kalyani-sign{margin-top:27px;color:#f2a9c7;font-size:13px;letter-spacing:.16em}
+ .kalyani-open-letter{margin:28px auto 0;border:1px solid #e9a9c8;background:linear-gradient(120deg,#6d2146,#35152d);color:#fff0f5;padding:14px 22px;font:10px Arial,sans-serif;letter-spacing:.2em;cursor:pointer;transition:.25s}
+ .kalyani-open-letter:hover{box-shadow:0 0 28px #f27eae55;transform:translateY(-2px)}
+ .kalyani-letter{display:none;margin:25px auto 0;padding:24px 20px;max-width:480px;border:1px solid #e9a9c855;background:#fff8f4;color:#51283a;text-align:left;line-height:1.95;font-size:15px;box-shadow:0 12px 35px #0005}
+ .kalyani-letter.show{display:block;animation:kalFade .8s ease both}
+ .kalyani-letter .letter-end{text-align:right;color:#a3466b;font-style:italic;margin-top:20px}
+ .kalyani-petal{position:fixed;z-index:1;top:-12vh;color:#f6a7c6;opacity:0;pointer-events:none;animation:kalFall 9s linear infinite}
+ @keyframes kalFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes kalBloom{0%,100%{transform:scale(.96) rotate(-3deg)}50%{transform:scale(1.08) rotate(3deg)}}
+ @keyframes kalFall{0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0}10%{opacity:.8}90%{opacity:.65}100%{transform:translate3d(55px,115vh,0) rotate(330deg);opacity:0}}
+ @keyframes kalStars{from{background-position:0 0}to{background-position:230px 190px}}
+ @media(prefers-reduced-motion:reduce){.kalyani-overlay *,.kalyani-overlay:before{animation:none!important;transition:none!important}}
+ \`;
+ const reveal=document.createElement('div');reveal.className='kalyani-overlay';reveal.setAttribute('role','dialog');reveal.setAttribute('aria-modal','true');reveal.setAttribute('aria-label','Private romantic message');
+ reveal.innerHTML='<span class="kalyani-petal" style="left:8%;animation-delay:0s;font-size:24px">❀</span><span class="kalyani-petal" style="left:24%;animation-delay:2s;font-size:17px">✿</span><span class="kalyani-petal" style="left:76%;animation-delay:1s;font-size:22px">❀</span><span class="kalyani-petal" style="left:91%;animation-delay:3s;font-size:18px">✿</span><main class="kalyani-card"><button class="kalyani-close" type="button">CLOSE ✕</button><div class="kalyani-kicker">A LITTLE WORLD MADE JUST FOR YOU</div><h2 class="kalyani-title">KALYANI</h2><div class="kalyani-divider">✧ ♥ ✧</div><div class="kalyani-rose" aria-hidden="true">🌹</div><div class="kalyani-message">I LOVE YOU</div><p class="kalyani-sub">Some people make ordinary days feel a little more beautiful. This little surprise is a reminder that you are appreciated, valued and truly special. 💗</p><div class="kalyani-sign">WITH WARMTH · 715</div><button class="kalyani-open-letter" type="button">OPEN YOUR LETTER ✉</button><div class="kalyani-letter"><p>Dear Kalyani,</p><p>I made this little corner of the internet to bring a smile to your day. Every detail is here to say something simple: you matter, and you deserve kindness, happiness and beautiful moments.</p><p>Never forget how special you are.</p><div class="letter-end">— 715 💗</div></div></main>';
+ document.body.appendChild(reveal);
+ const close=()=>{reveal.remove();style.remove();};
+ reveal.querySelector('.kalyani-close').addEventListener('click',close);
+ reveal.addEventListener('click',e=>{if(e.target===reveal)close();});
+ reveal.querySelector('.kalyani-open-letter').addEventListener('click',e=>{const letter=reveal.querySelector('.kalyani-letter');letter.classList.toggle('show');e.currentTarget.textContent=letter.classList.contains('show')?'CLOSE LETTER':'OPEN YOUR LETTER ✉';});
  document.addEventListener('keydown',function escClose(e){if(e.key==='Escape'&&document.body.contains(reveal)){close();document.removeEventListener('keydown',escClose);}});
 }
 function showKalyaniPasswordGate(){
