@@ -552,7 +552,7 @@ function launchBlackTide(){
 const KALYANI_GATE_URL='https://zivkfpjmxyajsbdsoghs.supabase.co/functions/v1/kalyani-gate';
 function showKalyaniReveal(){
  const style=document.createElement('style');
- style.textContent=\`
+ style.textContent=`
  .kalyani-overlay{position:fixed;inset:0;z-index:100000;overflow-y:auto;display:grid;place-items:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 18%,#54213b 0%,#210e1d 42%,#09070d 100%);color:#fff0f5;font-family:Georgia,'Times New Roman',serif;text-align:center;isolation:isolate;animation:kalFade .9s ease both}
  .kalyani-overlay:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(1px 1px at 12% 20%,#fff 99%,transparent),radial-gradient(2px 2px at 78% 14%,#ffd5e7 99%,transparent),radial-gradient(1px 1px at 65% 68%,#fff 99%,transparent),radial-gradient(2px 2px at 25% 78%,#ffb8d1 99%,transparent),radial-gradient(1px 1px at 90% 82%,#fff 99%,transparent);background-size:230px 190px;animation:kalStars 18s linear infinite}
  .kalyani-card{position:relative;z-index:2;width:min(680px,100%);padding:clamp(28px,6vw,58px) clamp(20px,6vw,58px);border:1px solid #e9a9c866;border-radius:4px;background:linear-gradient(145deg,#260e20ed,#120a13f2);box-shadow:0 25px 100px #0009,0 0 55px #e94c8c1a;backdrop-filter:blur(10px)}
@@ -577,7 +577,7 @@ function showKalyaniReveal(){
  @keyframes kalFall{0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0}10%{opacity:.8}90%{opacity:.65}100%{transform:translate3d(55px,115vh,0) rotate(330deg);opacity:0}}
  @keyframes kalStars{from{background-position:0 0}to{background-position:230px 190px}}
  @media(prefers-reduced-motion:reduce){.kalyani-overlay *,.kalyani-overlay:before{animation:none!important;transition:none!important}}
- \`;
+ `;
  document.head.appendChild(style);
  const reveal=document.createElement('div');reveal.className='kalyani-overlay';reveal.setAttribute('role','dialog');reveal.setAttribute('aria-modal','true');reveal.setAttribute('aria-label','Private romantic message');
  reveal.innerHTML='<span class="kalyani-petal" style="left:8%;animation-delay:0s;font-size:24px">❀</span><span class="kalyani-petal" style="left:24%;animation-delay:2s;font-size:17px">✿</span><span class="kalyani-petal" style="left:76%;animation-delay:1s;font-size:22px">❀</span><span class="kalyani-petal" style="left:91%;animation-delay:3s;font-size:18px">✿</span><main class="kalyani-card"><button class="kalyani-close" type="button">CLOSE ✕</button><div class="kalyani-kicker">A LITTLE WORLD MADE JUST FOR YOU</div><h2 class="kalyani-title">KALYANI</h2><div class="kalyani-divider">✧ ♥ ✧</div><div class="kalyani-rose" aria-hidden="true">🌹</div><div class="kalyani-message">I LOVE YOU</div><p class="kalyani-sub">Some people make ordinary days feel a little more beautiful. This little surprise is a reminder that you are appreciated, valued and truly special. 💗</p><div class="kalyani-sign">WITH WARMTH · 715</div><button class="kalyani-open-letter" type="button">OPEN YOUR LETTER ✉</button><div class="kalyani-letter"><p>Dear Kalyani,</p><p>I made this little corner of the internet to bring a smile to your day. Every detail is here to say something simple: you matter, and you deserve kindness, happiness and beautiful moments.</p><p>Never forget how special you are.</p><div class="letter-end">— 715 💗</div></div></main>';
