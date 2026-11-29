@@ -167,6 +167,20 @@ section.content{padding:105px max(7vw,22px);position:relative;background:radial-
 @keyframes bt-count-pop{0%{opacity:0;transform:scale(2.4) skew(-12deg);filter:blur(8px)}55%{opacity:1;transform:scale(.86) skew(-12deg);filter:blur(0)}100%{opacity:1;transform:scale(1) skew(-8deg)}}
 @media(prefers-reduced-motion:reduce){#blackTideLaunch .bt-scene,#blackTideLaunch .bt-squad{animation:none!important}}
 
+
+/* KALYANI private terminal reveal */
+.kalyani-overlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:22px;background:radial-gradient(ellipse at center,rgba(90,10,43,.94),rgba(9,2,9,.98) 72%);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.kalyani-card{position:relative;z-index:2;width:min(620px,94vw);padding:clamp(28px,6vw,58px) 24px;text-align:center;border:1px solid rgba(255,139,190,.72);background:linear-gradient(145deg,rgba(64,9,35,.94),rgba(20,3,14,.97));box-shadow:0 0 55px rgba(255,45,116,.2),inset 0 0 35px rgba(255,125,180,.06)}
+.kalyani-kicker{color:#ff9fc8;font-size:10px;letter-spacing:.28em;margin-bottom:24px}
+.kalyani-title{margin:0;color:#ffd5e7;font-size:clamp(30px,8vw,64px);line-height:1.05;letter-spacing:.08em;text-shadow:0 0 24px rgba(255,65,135,.55)}
+.kalyani-message{margin:22px 0 12px;color:#fff0f6;font:600 clamp(22px,5vw,36px)/1.3 Georgia,serif;letter-spacing:.06em}
+.kalyani-sub{color:#ffc0d9;font:italic 16px/1.8 Georgia,serif;max-width:430px;margin:0 auto}
+.kalyani-sign{margin-top:28px;color:#ff8dbb;font-size:11px;letter-spacing:.24em}
+.kalyani-close{position:absolute;right:12px;top:12px;border:1px solid rgba(255,159,200,.5);background:#240817;color:#ffd5e7;padding:8px 12px;cursor:pointer}
+.kalyani-heart{position:absolute;bottom:-60px;color:#ff4f91;text-shadow:0 0 18px #ff367e;animation:kalyaniFloat 8s linear infinite;pointer-events:none;opacity:0}
+@keyframes kalyaniFloat{0%{transform:translateY(0) rotate(0) scale(.7);opacity:0}12%{opacity:.85}85%{opacity:.7}100%{transform:translateY(-115vh) rotate(28deg) scale(1.35);opacity:0}}
+@media(prefers-reduced-motion:reduce){.kalyani-heart{animation:none;display:none}}
+
 </style>
 </head>
 <body>
@@ -530,6 +544,18 @@ function run(raw){
  if(!s)return;
  write(`captain715@squad-command:~$ ${s}`,'outline');
  historyList.push(s);historyIndex=historyList.length;
+
+ if(s.toLowerCase().replace(/\s+/g,' ')==='kalyani'){
+   const reveal=document.createElement('div');reveal.className='kalyani-overlay';reveal.setAttribute('role','dialog');reveal.setAttribute('aria-modal','true');reveal.setAttribute('aria-label','Kalyani private message');
+   reveal.innerHTML='<span class="kalyani-heart" style="left:7%;animation-delay:0s;font-size:25px">♥</span><span class="kalyani-heart" style="left:19%;animation-delay:2s;font-size:18px">❤</span><span class="kalyani-heart" style="left:34%;animation-delay:1s;font-size:30px">♥</span><span class="kalyani-heart" style="left:52%;animation-delay:3s;font-size:22px">❤</span><span class="kalyani-heart" style="left:70%;animation-delay:1.5s;font-size:28px">♥</span><span class="kalyani-heart" style="left:88%;animation-delay:2.5s;font-size:20px">❤</span><div class="kalyani-card"><button class="kalyani-close" type="button" aria-label="Close secret message">CLOSE ✕</button><div class="kalyani-kicker">✦ PRIVATE MESSAGE // 715 ✦</div><h2 class="kalyani-title">KALYANI</h2><div class="kalyani-message">I LOVE YOU</div><p class="kalyani-sub">Some feelings are too precious to be ordinary. You are truly special. 💗</p><div class="kalyani-sign">💗 &nbsp; ♥ &nbsp; ❤️ &nbsp; ♥ &nbsp; 💗<br><br>— 715</div></div>';
+   document.body.appendChild(reveal);
+   const closeReveal=()=>reveal.remove();
+   reveal.querySelector('.kalyani-close').addEventListener('click',closeReveal);
+   reveal.addEventListener('click',event=>{if(event.target===reveal)closeReveal();});
+   document.addEventListener('keydown',function closeOnEscape(event){if(event.key==='Escape'&&document.body.contains(reveal)){closeReveal();document.removeEventListener('keydown',closeOnEscape);}});
+   return;
+ }
+
  if(s.toLowerCase().replace(/\s+/g,' ')==='free fire india'){launchBlackTide();return;}
  switch(c){
  case 'help':write(help);break;
